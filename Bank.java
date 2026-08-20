@@ -42,4 +42,32 @@ public class Bank {
     boolean hasMinimumBalance(double minimumBalance) {
         return balance >= minimumBalance;
     }
+
+    boolean deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposit successful. New balance: " + balance);
+            return true;
+        } else {
+            System.out.println("Deposit amount must be positive.");
+            return false;
+        }
+    }
+    boolean withdraw(double amount) {
+        if (amount > 0 && amount <= balance){
+            balance = balance - amount;
+            System.out.println("Withdrawal successful. New balance: " + balance);
+            return true;
+        } else {
+            System.out.println("Invalid withdrawal amount or insufficient balance.");
+            return false;
+        }
+    }
+
+    double checkBalance(){
+        return balance;
+
+
+       
+    }
 }

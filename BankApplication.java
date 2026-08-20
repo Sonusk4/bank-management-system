@@ -30,18 +30,54 @@ public class BankApplication {
         balance = scanner.nextDouble();
 
         Bank b = new Bank(bankName, userId, userName, accountNumber, accountType, balance);
-        b.displayBankDetails();
-        b.displayUserDetils();
-        b.displayAccountDetails();
-        System.out.println("\nAccount Summary:");
-        System.out.println(b.createAccountSummary());
+        
+       while(true){
+            System.out.println("1.Display complete details");
+            System.out.println("2.deposit amount");
+            System.out.println("3.withdraw amount");
+            System.out.println("check balance");
+            System.out.println("5.Display account summary");
+            System.out.println("6.check Minimum Balance");
+            System.out.println("6.Exit");
 
-        if (!b.hasMinimumBalance(1000)) {
-            System.out.println("Warning: Your balance is below the minimum required balance of 1000.");
-        } else {
-            System.out.println("Your balance meets the minimum requirement.");
+            int choice = scanner.nextInt();
+
+            switch(choice){
+                case 1:
+                    b.displayBankDetails();
+                    b.displayUserDetils();
+                    b.displayAccountDetails();
+                    break;
+                case 2:
+                    System.out.println("enter the amount to be deposited");
+                    double depositAmount = scanner.nextDouble();
+                    b.deposit(depositAmount);
+                    break;
+                case 3:
+                    System.out.println("enter the amount to be withdrawn");
+                    double withdrawAmount = scanner.nextDouble();
+                    b.withdraw(balance);
+                    break;
+                case 4:
+                    System.out.println("Current Balance: " + balance);
+                    break;
+                case 5:
+                    System.out.println(b.createAccountSummary());
+                    break;
+                case 6:
+                    if (!b.hasMinimumBalance(1000)) {
+                        System.out.println("Warning: Your balance is below the minimum required balance of 1000.");
+                    } else {
+                        System.out.println("Your balance meets the minimum requirement.");
+                    }
+                    break;
+                case 7:
+                    System.out.println("Exit");
+                    return;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+
+            }
         }
-        scanner.close();
-
     }
 }
